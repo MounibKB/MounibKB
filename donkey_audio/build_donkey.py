@@ -43,7 +43,7 @@ def env(x, ms=15):
     n = max(1, int(SR*ms/1000)); return np.sqrt(np.convolve(x**2, np.ones(n)/n, "same"))
 
 # ---------------------------------------------------------------- TTS
-SPEED_BOOST = 35
+SPEED_BOOST = 0
 def tts(text, speed, pitch):
     speed = speed + SPEED_BOOST
     f = os.path.join(TMP, "t.wav")
@@ -150,65 +150,52 @@ def gargle_sfx(dur=0.9):
     am = 0.5+0.5*np.sin(2*np.pi*(18+10*np.sin(2*np.pi*3*t))*t)
     return norm(n*am*np.hanning(len(t)), 0.35)
 
-# ---------------------------------------------------------------- the script (segments)
-# fx keys: hoarse,gargle,metal,jumps,stutter,stretch,xs(cross-synth mix),radio
+# ---------------------------------------------------------------- the script (v2: clearer voice, damage only on marked {{stumbles}})
+import re
+CLEAR_SPEED = 172          # espeak words/min for clear parts (default 175; slower = clearer)
+LIGHT = dict(hoarse=.12, gargle=.07, metal=.04, xs=.10)                       # light rasp on everything
+HEAVY = dict(hoarse=.40, gargle=.35, metal=.30, jumps=.55, stutter=2, stretch=2, xs=.30, radio=.35)   # only inside {{...}}
+
 SEG = [
- dict(id="01", text="أَيُّهَا السَّادَةُ وَالسَّيِّدَاتُ! أَنَا الحِمَارُ الفَصِيحُ! أَفْصَحُ مِنْ سِيبَوَيْهِ، وَأَعْظَمُ مُهَنْدِسِ حَوَاسِيبَ فِي التَّارِيخِ!",
-      speed=135, pitch=15, fx=dict(hoarse=.35, gargle=.25, metal=.2, jumps=.6, stutter=2, stretch=1, xs=.35),
-      pre=["whistle"], post=["bray:hee"], gap=.5),
- dict(id="02", text="عِشْتُ الحَرْبَيْنِ العَالَمِيَّتَيْنِ، وَمَرَرْتُ بِكُلِّ الكَوَارِثِ وَالأَمْرَاضِ... وَلَمْ أَرَ كَارِثَةً كَحَاسُوبِ دِيلْ أُوبْتِيبْلِكْسَ سَبْعَةِ آلَافٍ وَعَشَرَة!",
-      speed=140, pitch=10, fx=dict(hoarse=.4, gargle=.4, metal=.25, jumps=.7, stutter=3, stretch=1, xs=.35),
-      pre=[], post=["hooves:3"], gap=.45),
- dict(id="03", text="المُشْكِلَةُ بَسِيطَةٌ وَمُعَقَّدَةٌ: الجِهَازُ لَا يَسْتَجِيبُ لِلتَّشْغِيلِ... أَحْيَانًا! يَعْمَلُ، ثُمَّ يَسْكُتُ، ثُمَّ يَتَجَاهَلُنِي كَأَنَّنِي حِمَار!",
-      speed=150, pitch=25, fx=dict(hoarse=.45, gargle=.3, metal=.3, jumps=.8, stutter=3, stretch=2, xs=.3, radio=.5),
-      pre=[], post=["bray:haw"], gap=.45),
- dict(id="04", text="جَرَّبْنَا كَابِلَاتٍ كَثِيرَةً، حَتَّى كَابِلًا يُشَغِّلُ حَاسُوبًا آخَرَ بِلَا شَكْوَى. وَجَرَّبْنَا مَآخِذَ الحَائِطِ المُخْتَلِفَةَ، مُبَاشَرَةً، وَبِدُونِ الوَصْلَةِ الكَهْرَبَائِيَّةِ!",
-      speed=155, pitch=18, fx=dict(hoarse=.4, gargle=.35, metal=.35, jumps=.9, stutter=4, stretch=2, xs=.3),
-      pre=[], post=["gargle"], gap=.4),
- dict(id="05", text="وَالأَجْهِزَةُ الكَهْرَبَائِيَّةُ الأُخْرَى تَعْمَلُ بِصُورَةٍ طَبِيعِيَّةٍ... تَضْحَكُ عَلَيْنَا، وَتَعْمَلُ!",
-      speed=145, pitch=8, fx=dict(hoarse=.5, gargle=.5, metal=.2, jumps=.7, stutter=2, stretch=2, xs=.35),
-      pre=[], post=["bray:haw2"], gap=.45),
- dict(id="06", text="ثُمَّ جَاءَ اخْتِبَارُ مُزَوِّدِ الطَّاقَةِ! ضَغَطْنَا الزِّرَّ الخَلْفِيَّ، فَأَضَاءَ الضَّوْءُ الأَخْضَرُ، وَدَارَتِ المِرْوَحَةُ! وَعِنْدَمَا تَرَكْنَا الزِّرَّ... تَوَقَّفَتْ! مَسْرَحِيَّةٌ مِنْ فَصْلٍ وَاحِدٍ!",
-      speed=150, pitch=30, fx=dict(hoarse=.4, gargle=.3, metal=.4, jumps=1.0, stutter=4, stretch=2, xs=.3, radio=.6),
-      pre=["static"], post=["whistle"], gap=.35),
- dict(id="07", text="لَكِنَّ هَذَا الِاخْتِبَارَ لَا يُثْبِتُ سَلَامَةَ المُزَوِّدِ تَحْتَ الحِمْلِ! أَنَا خَبِيرٌ، وَأَعْرِفُ مَا أَقُولُ... أَظُنُّ!",
-      speed=140, pitch=12, fx=dict(hoarse=.45, gargle=.45, metal=.25, jumps=.7, stutter=3, stretch=2, xs=.35),
-      pre=[], post=["hooves:4"], gap=.4),
- dict(id="08", text="وَفِي مَحَلِّ الإِصْلَاحِ، اشْتَغَلَ الحَاسُوبُ أَمَامَ المُصَلِّحِ كَالمَلِكِ! فَلَمَّا عُدْنَا بِهِ إِلَى البَيْتِ، تَوَقَّفَ كَأَنَّهُ فِي إِضْرَابٍ! وَالدَّوْرَةُ تَتَكَرَّرُ... وَتَتَكَرَّرُ... وَتَتَكَرَّرُ!",
-      speed=150, pitch=22, fx=dict(hoarse=.4, gargle=.35, metal=.35, jumps=.9, stutter=5, stretch=3, xs=.3),
-      pre=[], post=["bray:hee", "gargle"], gap=.5),
- dict(id="09", text="فَحَصْنَا الفَحْصَ بِالفَحْصِ، فَخَرَجَ الفَحْصُ مِنَ الفَحْصِ يَطْلُبُ فَحْصًا آخَرَ! المَذَرْبُورْدُ دَخَلَتْ فِي حَالَةِ تَأَمُّلٍ فَلْسَفِيٍّ، وَمُزَوِّدُ الطَّاقَةِ قَدَّمَ اسْتِقَالَتَهُ دُونَ سَابِقِ إِنْذَارٍ!",
-      speed=160, pitch=35, fx=dict(hoarse=.45, gargle=.3, metal=.45, jumps=1.1, stutter=5, stretch=3, xs=.3, radio=.7),
-      pre=["static"], post=["hooves:5"], gap=.4),
- dict(id="10", text="الحَاسُوبُ مِشْكِلَ خَلَّاتْ أَنَنِي... مَذْرَبُورْدُو تَخَرْبَطَ، طَاقَتُهُ نَفْنَفَتْ، وَالكَابِلُ تَكَلْبَلَ، وَالمُعَالِجُ تَمَعْلَجَ، وَالمِرْوَحَةُ تَمَرْوَحَتْ، وَالنِّظَامُ تَنَظَّمَ بِغَيْرِ نِظَامٍ!",
-      speed=175, pitch=40, fx=dict(hoarse=.55, gargle=.4, metal=.55, jumps=1.4, stutter=7, stretch=2, xs=.4, radio=.8),
-      pre=["whistle"], post=["bray:haw", "bray:haw2"], gap=.5),
- dict(id="11", text="طَبْعًا، هَذَا كَلَامٌ مَجَازِيٌّ! لَا أَجْزِمُ بِالعُطْلِ، وَلَا تَشْتَرُوا قِطْعَةً قَبْلَ التَّشْخِيصِ!",
-      speed=140, pitch=10, fx=dict(hoarse=.4, gargle=.4, metal=.2, jumps=.6, stutter=2, stretch=1, xs=.3),
-      pre=[], post=[], gap=.4),
- dict(id="12", text="نَصِيحَةُ الخَبِيرِ: لَا يَكْفِي أَنْ يَشْتَغِلَ الجِهَازُ مَرَّةً وَاحِدَةً! نُرِيدُ تَشْغِيلًا وَإِطْفَاءً مُتَكَرِّرًا، وَقِيَاسَ جُهْدِ الِاسْتِعْدَادِ، وَإِشَارَةِ التَّشْغِيلِ، وَمَخَارِجِ الطَّاقَةِ تَحْتَ الحِمْلِ، وَتَجْرِبَةَ مُزَوِّدٍ سَلِيمٍ مُتَوَافِقٍ، ثُمَّ فَحْصَ زِرِّ التَّشْغِيلِ وَالكَابِلِ الأَمَامِيِّ، وَبَعْدَ ذَلِكَ فَقَطْ... اللَّوْحَةَ الأُمَّ!",
-      speed=150, pitch=14, fx=dict(hoarse=.35, gargle=.3, metal=.3, jumps=.5, stutter=3, stretch=2, xs=.3, radio=.3),
-      pre=[], post=["hooves:3"], gap=.45),
- dict(id="13", text="وَلْيَقُمْ بِالقِيَاسَاتِ فَنِّيٌّ مُؤَهَّلٌ، وَلَا تَفْتَحُوا مُزَوِّدَ الطَّاقَةِ بِحَوَافِرِكُمْ!",
-      speed=135, pitch=8, fx=dict(hoarse=.4, gargle=.35, metal=.2, jumps=.5, stutter=2, stretch=1, xs=.3),
-      pre=[], post=[], gap=.7),
- dict(id="14", text="وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ...",
-      speed=115, pitch=5, fx=dict(hoarse=.3, gargle=.2, metal=.1, jumps=.2, stutter=0, stretch=1, xs=.25),
-      pre=[], post=[], gap=.9),
+ dict(id="01", pitch=18, text="أَيُّهَا السَّادَةُ! أَنَا الحِمَارُ الفَصِيحُ، أَفْصَحُ مِنْ سِيبَوَيْهِ، وَأَعْظَمُ {{مُهَنْدِزِ حَوَاسِيبَ}} فِي التَّارِيخِ!", pre=["whistle"], inline=[], post=["bray:hee"], gap=.4),
+ dict(id="02", pitch=14, text="عِشْتُ الحَرْبَيْنِ العَالَمِيَّتَيْنِ، وَأَكَلْتُ الطَّاعُونَ عَلَى الفُطُورِ، وَلَمْ يَهْزِمْنِي إِلَّا حَاسُوبُ دِيلْ {{أُوبْتِيبْلْبْلِكْسَ}} سَبْعَةِ آلَافٍ وَعَشَرَةٍ!", pre=[], inline=["bray:haw"], post=[], gap=.35),
+ dict(id="03", pitch=16, text="المُشْكِلَةُ أَنَّ الجِهَازَ لَا يَسْتَجِيبُ لِلتَّشْغِيلِ... أَحْيَانًا! أَضْغَطُ الزِّرَّ بِحَافِرِي، فَلَا شَيْءَ! {{ضَرَبْتُهُ بِرَأْسِي}}، فَكَانَتِ النَّتِيجَةُ صُدَاعًا فَقَطْ!", pre=[], inline=[], post=["hooves:3"], gap=.35),
+ dict(id="04", pitch=16, text="فَجَرَّبْنَا كَابِلَاتٍ كَثِيرَةً، حَتَّى كَابِلًا يُشَغِّلُ حَاسُوبًا آخَرَ بِلَا شَكْوَى! وَجَرَّبْنَا مَآخِذَ الحَائِطِ، مُبَاشَرَةً، وَبِدُونِ الوَصْلَةِ! ثُمَّ {{عَضَضْتُ الكَابِلْلِ}} مِنَ الغَيْظِ، فَشَكَرَنِي بِصَعْقَةٍ!", pre=[], inline=["bray:haw2"], post=["gargle"], gap=.35),
+ dict(id="05", pitch=14, text="وَكُلُّ جِهَازٍ كَهْرَبَائِيٍّ آخَرَ يَعْمَلُ بِصُورَةٍ طَبِيعِيَّةٍ! يَعْمَلُ... وَيَضْحَكُ عَلَيْنَا، {{وَيَشْمَتُ بِالحِمَارِ}}!", pre=[], inline=[], post=[], gap=.35),
+ dict(id="06", pitch=20, text="ثُمَّ جَاءَ اخْتِبَارُ مُزَوِّدِ الطَّاقَةِ! أَضَاءَ الضَّوْءُ الأَخْضَرُ، وَدَارَتِ المِرْوَحَةُ، فَرَقَصْتُ فَرَحًا، وَ{{كَسَرْتُ الطَّاوِلَةَ}}! وَلَمَّا تَرَكْنَا الزِّرَّ... تَوَقَّفَتْ! فَكَسَرْتُ طَاوِلَةً أُخْرَى!", pre=["static"], inline=["bray:haw"], post=["whistle"], gap=.3),
+ dict(id="07", pitch=14, text="وَطَبْعًا، هَذَا الِاخْتِبَارُ لَا يُثْبِتُ سَلَامَةَ المُزَوِّدِ تَحْتَ الحِمْلِ. أَنَا أَعْلَمُ ذَلِكَ، {{وَلَكِنَّنِي نَسِيتُ}}، فَالحِمْلُ الوَحِيدُ الَّذِي أَعْرِفُهُ هُوَ حِمْلِي!", pre=[], inline=[], post=["hooves:4"], gap=.35),
+ dict(id="08", pitch=18, text="وَفِي مَحَلِّ الإِصْلَاحِ، اشْتَغَلَ الحَاسُوبُ كَالمَلِكِ! فَلَمَّا عُدْنَا بِهِ إِلَى البَيْتِ، {{أَعْلَنَ الإِضْرَابَ}}! يَعْمَلُ عِنْدَهُمْ، وَيَمُوتُ عِنْدَنَا، وَأَنَا أَجُنُّ بَيْنَهُمَا! لِمَاذَا؟ لِمَاذَا يَفْعَلُ بِنَا هَذَا؟", pre=[], inline=["bray:hee"], post=["gargle"], gap=.4),
+ dict(id="09", pitch=22, text="فَحَصْنَا الفَحْصَ بِالفَحْصِ، فَخَرَجَ الفَحْصُ مِنَ الفَحْصِ يَطْلُبُ فَحْصًا آخَرَ! المَذَرْبُورْدُ دَخَلَتْ فِي حَالَةِ تَأَمُّلٍ فَلْسَفِيٍّ، وَمُزَوِّدُ الطَّاقَةِ قَدَّمَ اسْتِقَالَتَهُ دُونَ سَابِقِ إِنْذَارٍ!", pre=["static"], inline=[], post=["hooves:5"], gap=.35),
+ dict(id="10", pitch=26, text="{{الحَاسُوبُ مِشْكِلَ خَلَّاتْ أَنَنِي... مَذْرَبُورْدُو تَخَرْبَطَ، طَاقَتُهُ نَفْنَفَتْ، وَالكَابِلُ تَكَلْبَلَ، وَالمُعَالِجُ تَمَعْلَجَ، وَالمِرْوَحَةُ تَمَرْوَحَتْ، وَالنِّظَامُ تَنَظَّمَ بِغَيْرِ نِظَامٍ}}!", pre=["whistle"], inline=[], post=["bray:haw", "bray:haw2"], gap=.4),
+ dict(id="11", pitch=16, text="فَقَرَّرْتُ الحَلَّ الجَذْرِيَّ! {{رَكَلْتُ المُزَوِّدَ}} بِحَافِرِي، وَعَضَضْتُ المَذَرْبُورْدَ، وَنَهَقْتُ فِي المِرْوَحَةِ! فَلَمْ يَحْدُثْ شَيْءٌ... إِلَّا أَنَّ الجِيرَانَ اتَّصَلُوا بِالشُّرْطَةِ!", pre=[], inline=["bray:haw"], post=["hooves:6"], gap=.35),
+ dict(id="13", pitch=14, text="طَبْعًا، هَذَا كُلُّهُ تَمْثِيلٌ، فَلَا تَرْكُلُوا شَيْئًا، وَلَا تَفْتَحُوا المُزَوِّدَ بِأَسْنَانِكُمْ! نَصِيحَةُ الخَبِيرِ: لَا يَكْفِي أَنْ يَشْتَغِلَ الجِهَازُ مَرَّةً وَاحِدَةً! نُرِيدُ تَشْغِيلًا وَإِطْفَاءً مُتَكَرِّرًا، وَقِيَاسَ جُهْدِ الِاسْتِعْدَادِ وَإِشَارَةِ التَّشْغِيلِ، وَمَخَارِجِ الطَّاقَةِ تَحْتَ الحِمْلِ، وَمُزَوِّدًا سَلِيمًا مُتَوَافِقًا، وَفَحْصَ الزِّرِّ، وَبَعْدَ ذَلِكَ فَقَطْ... {{اللَّوْحَةَ الأُمَّ}}!", pre=[], inline=[], post=["hooves:3"], gap=.4),
+ dict(id="15", pitch=6, text="وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ...", pre=[], inline=[], post=[], gap=.9),
 ]
 
-def process(seg):
-    f = seg["fx"]; x = tts(seg["text"], seg["speed"], seg["pitch"])
-    x = rs(x, 0.96)                                   # a little lower & slower
+def chain(x, f):
     if f.get("stretch"): x = stretch_vowels(x, f["stretch"])
     if f.get("stutter"): x = stutter(x, f["stutter"])
     if f.get("jumps"):   x = jumps(x, f["jumps"])
-    x = cross_synth(x, f["xs"])
-    x = metal(x, f["metal"]); x = gargle(x, f["gargle"]); x = hoarse(x, f["hoarse"])
+    x = cross_synth(x, f["xs"]); x = metal(x, f["metal"]); x = gargle(x, f["gargle"]); x = hoarse(x, f["hoarse"])
     if f.get("radio"):   x = radio(x, f["radio"])
-    x = signal.sosfilt(signal.butter(2, 140, "hp", fs=SR, output="sos"), x)
-    x = signal.sosfilt(signal.butter(2, 7500, "lp", fs=SR, output="sos"), x)
+    x = signal.sosfilt(signal.butter(2, 120, "hp", fs=SR, output="sos"), x)
+    x = signal.sosfilt(signal.butter(2, 8500, "lp", fs=SR, output="sos"), x)
     return norm(x, 0.7)
+
+def process(seg):
+    """returns (audio, [offsets in s where an inline bray should be inserted])"""
+    parts = [p for p in re.split(r"(\{\{.*?\}\})", seg["text"]) if p.strip()]
+    out, offs, inl = [], [], list(seg["inline"]); pause = np.zeros(int(SR*.07))
+    for p in parts:
+        dmg = p.startswith("{{")
+        txt = p.strip("{} ")
+        x = tts(txt, 148 if dmg else CLEAR_SPEED, seg["pitch"] - (6 if dmg else 0))
+        x = chain(x, HEAVY if dmg else LIGHT)
+        out += [x, pause]
+        if dmg and inl:
+            name = inl.pop(0); y = BRAY[name.split(":")[1]]; gap = np.zeros(int(len(y)*0.85))
+            offs.append((sum(len(a) for a in out)/SR, name)); out.append(gap)
+    return np.concatenate(out), offs
 
 def sfx(name):
     k, _, a = name.partition(":")
@@ -229,35 +216,32 @@ def main():
     t = 0.6
     for seg in SEG:
         for name in seg["pre"]:
-            y = sfx(name); tr = "fx"
-            fx = place(fx, y, t); cues.append(dict(t=round(t, 2), seg=seg["id"], kind=name, track=tr)); t += len(y)/SR*0.7
-        v = process(seg); voice = place(voice, v, t)
-        cues.append(dict(t=round(t, 2), seg=seg["id"], kind="voice", dur=round(len(v)/SR, 2), text=seg["text"]))
+            y = sfx(name); fx = place(fx, y, t); cues.append(dict(t=round(t, 2), seg=seg["id"], kind=name, track="fx")); t += len(y)/SR*0.7
+        v, offs = process(seg); voice = place(voice, v, t)
+        cues.append(dict(t=round(t, 2), seg=seg["id"], kind="voice", dur=round(len(v)/SR, 2), text=re.sub(r"[{}]", "", seg["text"])))
+        for o, name in offs:
+            y = sfx(name); bray = place(bray, y, t+o-0.02); cues.append(dict(t=round(t+o, 2), seg=seg["id"], kind=name, track="bray"))
         t += len(v)/SR + 0.1
         for name in seg["post"]:
             y = sfx(name)
-            if name.startswith("bray"):
-                bray = place(bray, y, t); tr = "bray"
-            else:
-                fx = place(fx, y, t); tr = "fx"
+            if name.startswith("bray"): bray = place(bray, y, t); tr = "bray"
+            else: fx = place(fx, y, t); tr = "fx"
             cues.append(dict(t=round(t, 2), seg=seg["id"], kind=name, track=tr)); t += len(y)/SR + 0.05
         t += seg["gap"]
-    # finale: chaotic, layered real brays (pitch-shifted copies of the real recording)
     full = BRAY["full"]; t_end = t + 0.2
     bray = place(bray, norm(full, 0.85), t_end)
     for f_, d_, g_ in [(0.8, 0.9, .5), (1.25, 1.7, .4), (0.65, 2.6, .35), (1.1, 3.8, .45)]:
         bray = place(bray, norm(rs(full, f_), 0.85)*g_, t_end+d_)
     fx = place(fx, hooves(8, 0.13), t_end+1.0); fx = place(fx, whistle(1.8), t_end+4.2)
     cues.append(dict(t=round(t_end, 2), seg="END", kind="finale_bray_chaos", track="bray"))
-    # fade finale tail
     L = max(len(voice), len(bray), len(fx)); L += int(SR*1.2)
     def pad(a): return np.concatenate([a, np.zeros(L-len(a))])
     voice, bray, fx = pad(voice), pad(bray), pad(fx)
-    # levels: voice leads, bray punchy but capped, fx under
-    mix = 0.95*voice + 0.75*bray + 0.5*fx
+    mix = 1.0*voice + 0.7*bray + 0.45*fx
     tail = int(SR*2.0); mix[-tail:] *= np.linspace(1, 0, tail)
     for name, a in [("voice_processed", voice), ("bray_real", bray), ("fx_synth", fx)]:
         sf.write(os.path.join(STEMS, name+".wav"), norm(a, 0.9), SR, subtype="PCM_24")
+    os.makedirs(os.path.join(HERE, "work_tmp"), exist_ok=True)
     sf.write(os.path.join(HERE, "work_tmp/mix_raw.wav"), mix, SR, subtype="FLOAT")
     json.dump(dict(sr=SR, cues=cues, total_s=round(L/SR, 1)), open(os.path.join(HERE, "cue_sheet.json"), "w"), ensure_ascii=False, indent=1)
     print("total seconds:", round(L/SR, 1))
