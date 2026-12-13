@@ -30,7 +30,7 @@ const BSOD_MSGS = ['واجهت الفصحى مشكلة وتحتاج إلى إع�
 const stage = $('stage'), layer = $('layer'), cv = $('fx'), g = cv.getContext('2d'), bubble = $('bubble'), flash = $('flash');
 const el = {}; ['head', 'jaw', 'cavity', 'tongue', 'earL', 'earR', 'pupL', 'pupR', 'eyeL', 'eyeR', 'browL', 'browR', 'lidL', 'armL', 'armR', 'legFL', 'legFR', 'legBL', 'legBR', 'tail', 'dRoot', 'body', 'drool', 'wallfan', 'pcfanblades', 'lamp1', 'lamp2', 'beam1', 'beam2', 'pcled', 'pcsmoke', 'mtext', 'mscreen', 'teethU'].forEach(k => el[k] = $(k));
 let W = 0, H = 0, DPR = 1;
-function resize() { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); }
+function resize() { DPR = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); }
 addEventListener('resize', resize); resize();
 const calm = () => document.body.classList.contains('calm');
 
@@ -82,7 +82,7 @@ window.__seek = async s => begin(s);                       // used by the automa
 
 // ---------------------------------------------------------------- spawners
 const headPos = () => { const r = $('head').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * .68, top: r.top }; };
-function cap() { while (layer.children.length > 70) layer.removeChild(layer.firstChild); }
+function cap() { while (layer.children.length > (W < 700 ? 34 : 70)) layer.removeChild(layer.firstChild); }
 function fly(text, cls, I, origin) {
   const p = origin || headPos(), d = document.createElement('div'); d.className = 'fw ' + (cls || ''); d.textContent = text;
   const ang = rnd(-Math.PI, 0) , dist = rnd(.18, .42 + .25 * I) * Math.min(W, H * 1.6);

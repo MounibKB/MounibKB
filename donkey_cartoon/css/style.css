@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#05080b;overflow:hidden;font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:#fff}
+html,body{margin:0;height:100%;height:100dvh;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;background:#05080b;overflow:hidden;font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:#fff}
 #stage{position:fixed;inset:0;overflow:hidden;will-change:transform}
 #scene{position:absolute;inset:0;width:100%;height:100%}
 #donkeyWrap{position:absolute;left:50%;bottom:9%;height:70%;aspect-ratio:800/700;transform:translateX(-50%);pointer-events:none}
@@ -43,3 +43,14 @@ button:hover{filter:brightness(1.2)}#startBtn{background:#b32538;border-color:#f
 #vol{width:90px}
 body.calm #flash,body.calm .win.glitch{animation:none}
 @media (max-width:700px){#donkeyWrap{height:52%;bottom:14%}.chk{font-size:12px}}
+
+#stage{height:100dvh}
+#controls button{min-width:44px;min-height:44px;font-size:18px}
+@media (max-width:700px),(max-height:500px){
+ #controls{gap:6px;padding:6px 8px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ #vol{width:70px}.chk{font-size:12px}#caption{bottom:104px;font-size:13px}
+ #start .card{padding:16px}#start h1{font-size:26px}
+ .win{max-width:46vw}.win .bd{padding:6px 8px}
+}
+@media (orientation:portrait){#donkeyWrap{height:auto;width:96vw;bottom:19%}}
+@media (orientation:landscape) and (max-height:500px){#donkeyWrap{height:74%;bottom:16%}#caption{display:none}}
