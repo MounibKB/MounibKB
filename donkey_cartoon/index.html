@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كارثة الحمار الفصيح — The Donkey Apocalypse</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <svg id="scene" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-label="مختبر صيانة حواسيب تحوّل إلى موقع كارثة">
+    <defs>
+      <radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".65"/></radialGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26343f"/><stop offset="1" stop-color="#18222b"/></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2a2a"/><stop offset="1" stop-color="#171515"/></linearGradient>
+      <radialGradient id="beam" cx="0%" cy="50%" r="100%"><stop offset="0" stop-color="#ff3b30" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1280" height="720" fill="url(#wall)"/>
+    <!-- بلاط وأرفف المختبر -->
+    <g opacity=".35" stroke="#0b1217" stroke-width="2">
+      <path d="M0 120H1280M0 240H1280M0 360H1280"/><path d="M160 0V480M320 0V480M480 0V480M640 0V480M800 0V480M960 0V480M1120 0V480"/>
+    </g>
+    <rect y="470" width="1280" height="250" fill="url(#floor)"/>
+    <!-- رف علوي -->
+    <g id="shelf"><rect x="40" y="130" width="330" height="12" fill="#4b3b2c"/>
+      <rect x="60" y="80" width="70" height="50" rx="4" fill="#3b4a56"/><rect x="140" y="95" width="60" height="35" rx="4" fill="#5b3d3d"/><rect x="215" y="70" width="40" height="60" rx="4" fill="#40523f"/>
+    </g>
+    <!-- مروحة حائط جنونية -->
+    <g transform="translate(1090 170)"><circle r="90" fill="#10171d" stroke="#46525c" stroke-width="8"/><g id="wallfan"><g fill="#6b7b88">
+      <path d="M0 0C20-10 35-70 5-82 -10-60 -8-20 0 0Z"/><path d="M0 0C20-10 35-70 5-82 -10-60 -8-20 0 0Z" transform="rotate(72)"/><path d="M0 0C20-10 35-70 5-82 -10-60 -8-20 0 0Z" transform="rotate(144)"/><path d="M0 0C20-10 35-70 5-82 -10-60 -8-20 0 0Z" transform="rotate(216)"/><path d="M0 0C20-10 35-70 5-82 -10-60 -8-20 0 0Z" transform="rotate(288)"/></g><circle r="12" fill="#222"/></g></g>
+    <!-- أضواء التحذير -->
+    <g id="beacons">
+      <g transform="translate(120 330)"><path id="beam1" d="M0 0L420 -140L420 140Z" fill="url(#beam)" opacity="0"/><circle id="lamp1" r="22" fill="#ff3b30"/><rect x="-26" y="14" width="52" height="14" fill="#333"/></g>
+      <g transform="translate(1160 330) scale(-1 1)"><path id="beam2" d="M0 0L420 -140L420 140Z" fill="url(#beam)" opacity="0"/><circle id="lamp2" r="22" fill="#ffb300"/><rect x="-26" y="14" width="52" height="14" fill="#333"/></g>
+    </g>
+    <!-- الطاولة -->
+    <g id="desk"><rect x="0" y="520" width="1280" height="30" fill="#5a4636"/><rect x="0" y="550" width="1280" height="170" fill="#3a2d23"/></g>
+    <!-- Dell OptiPlex 7010 -->
+    <g id="pc" transform="translate(230 285)">
+      <rect width="150" height="235" rx="8" fill="#1c1f24" stroke="#59616b" stroke-width="3"/>
+      <rect x="12" y="14" width="126" height="24" fill="#0e1013"/><rect x="12" y="46" width="126" height="10" fill="#0e1013"/>
+      <circle id="pcled" cx="118" cy="190" r="9" fill="#2a2a2a" stroke="#777" stroke-width="3"/><!-- زر التشغيل -->
+      <text x="75" y="95" fill="#9db1c4" font-family="Arial" font-size="15" font-weight="bold" text-anchor="middle">DELL</text>
+      <text x="75" y="115" fill="#cdd9e5" font-family="Arial" font-size="17" font-weight="bold" text-anchor="middle">OptiPlex 7010</text>
+      <g id="pcfan" transform="translate(75 160)"><circle r="26" fill="#0b0d10"/><g id="pcfanblades" fill="#7d8b97"><rect x="-3" y="-23" width="6" height="23"/><rect x="-3" y="-23" width="6" height="23" transform="rotate(90)"/><rect x="-3" y="-23" width="6" height="23" transform="rotate(180)"/><rect x="-3" y="-23" width="6" height="23" transform="rotate(270)"/></g></g>
+      <g id="pcsmoke" opacity="0"><circle cx="40" cy="-10" r="16" fill="#555"/><circle cx="70" cy="-30" r="20" fill="#666"/><circle cx="100" cy="-8" r="14" fill="#555"/></g>
+    </g>
+    <!-- الشاشة -->
+    <g id="monitor" transform="translate(880 250)">
+      <rect width="300" height="200" rx="10" fill="#15191e" stroke="#59616b" stroke-width="4"/>
+      <rect id="mscreen" x="14" y="14" width="272" height="160" fill="#0a2a4a"/>
+      <g id="mtext" font-family="Consolas,monospace" font-size="15" fill="#d6ecff"></g>
+      <rect x="120" y="200" width="60" height="40" fill="#2c3238"/><rect x="85" y="236" width="130" height="14" rx="4" fill="#2c3238"/>
+    </g>
+    <!-- أدوات متناثرة -->
+    <g id="tools">
+      <g transform="translate(470 505) rotate(-15)"><rect width="110" height="14" rx="5" fill="#c44"/><rect x="100" y="-6" width="40" height="26" rx="6" fill="#999"/></g>
+      <g transform="translate(750 520) rotate(25)"><rect width="90" height="12" rx="4" fill="#d8a400"/><path d="M90 -8l22 14l-22 14z" fill="#aaa"/></g>
+      <g transform="translate(60 520)"><rect width="60" height="40" rx="6" fill="#256" /><circle cx="14" cy="20" r="8" fill="#9ad"/><rect x="30" y="12" width="22" height="16" fill="#bcd"/></g>
+      <g transform="translate(640 560)"><rect width="150" height="64" rx="4" fill="#223"/><circle cx="20" cy="20" r="10" fill="#e44"/><circle cx="46" cy="20" r="10" fill="#4e4"/><rect x="70" y="12" width="64" height="16" fill="#555"/><path d="M10 50H140" stroke="#999" stroke-width="4"/></g>
+      <g transform="translate(1000 580)"><rect width="46" height="46" fill="#161" stroke="#4a4" stroke-width="2"/><path d="M8 8h30v30h-30z" stroke="#7c7" fill="none"/></g>
+    </g>
+    <g id="floorwires" fill="none" stroke-linecap="round" stroke-width="7">
+      <path d="M0 640C140 600 220 690 380 640S560 600 680 660" stroke="#e6a800"/><path d="M1280 610C1100 660 1000 590 880 650S760 690 640 640" stroke="#d33"/><path d="M200 700C300 650 420 720 520 690" stroke="#3a8bd6"/>
+    </g>
+  </svg>
+
+  <!-- الحمار -->
+  <div id="donkeyWrap"><svg id="donkey" viewBox="0 0 800 700" aria-label="الحمار الفصيح">
+    <g id="dRoot">
+      <!-- الذيل -->
+      <g id="tail" transform="translate(205 470)"><path d="M0 0C-60 10 -70 90 -40 140" stroke="#6d6258" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M-50 130c-20 10-10 40 8 38c18-2 24-26 10-40z" fill="#3b332d"/></g>
+      <!-- الأرجل الخلفية -->
+      <g id="legBL"><rect x="250" y="520" width="26" height="130" rx="10" fill="#7a6f65"/><path d="M243 648h42l-6 28h-30z" fill="#222"/></g>
+      <g id="legBR"><rect x="470" y="520" width="26" height="130" rx="10" fill="#7a6f65"/><path d="M463 648h42l-6 28h-30z" fill="#222"/></g>
+      <!-- الجسم النحيل -->
+      <g id="body">
+        <ellipse cx="370" cy="500" rx="190" ry="85" fill="#8a7f74" stroke="#4a4038" stroke-width="5"/>
+        <path d="M250 470q40 14 0 40M300 462q40 16 0 46M350 458q40 18 0 52M400 460q40 18 0 50M450 468q36 14 0 36" stroke="#5e544b" stroke-width="5" fill="none" opacity=".7"/>
+        <circle cx="300" cy="530" r="16" fill="#6a5f55" opacity=".7"/>
+        <path d="M455 470l36 14l-14 28z" fill="#e3d6bd" stroke="#8c7d62" stroke-width="3"/><!-- لاصق جروح -->
+      </g>
+      <g id="legFL"><rect x="305" y="540" width="26" height="110" rx="10" fill="#8a7f74"/><path d="M298 648h42l-6 28h-30z" fill="#222"/></g>
+      <g id="legFR"><rect x="425" y="540" width="26" height="110" rx="10" fill="#8a7f74"/><path d="M418 648h42l-6 28h-30z" fill="#222"/></g>
+      <!-- العنق -->
+      <g id="neck"><path d="M300 480C290 380 310 320 340 280L470 280C500 330 500 420 470 490Z" fill="#8a7f74" stroke="#4a4038" stroke-width="5"/>
+        <path d="M335 300c30 40-10 80 20 120" stroke="#5e544b" stroke-width="5" fill="none" opacity=".6"/>
+        <!-- ربطة عنق مهندس فاشلة -->
+        <path d="M385 400l26 0l10 70l-36 22l-36-22l10-70z" fill="#b01c2e" stroke="#531" stroke-width="3"/>
+      </g>
+      <!-- الأذرع/الحوافر الأمامية للمساعدة على النطق -->
+      <g id="armL" transform="translate(300 420)"><path d="M0 0C-40 30 -70 60 -80 100" stroke="#8a7f74" stroke-width="22" fill="none" stroke-linecap="round"/><g id="handL" transform="translate(-80 100)"><path d="M-18 -10h36l-6 34h-24z" fill="#222"/></g></g>
+      <g id="armR" transform="translate(480 420)"><path d="M0 0C40 30 70 60 80 100" stroke="#8a7f74" stroke-width="22" fill="none" stroke-linecap="round"/><g id="handR" transform="translate(80 100)"><path d="M-18 -10h36l-6 34h-24z" fill="#222"/></g></g>
+      <!-- الرأس -->
+      <g id="head" transform="translate(400 250)">
+        <!-- الأذنان -->
+        <g id="earL" transform="translate(-85 -90)"><path d="M0 0C-70 -40 -90 -170 -40 -240C0 -190 30 -90 40 0Z" fill="#8a7f74" stroke="#4a4038" stroke-width="5"/><path d="M-6 -20C-48 -50 -58 -150 -36 -200C-8 -160 14 -90 20 -20Z" fill="#d9a3a0"/></g>
+        <g id="earR" transform="translate(85 -90)"><path d="M0 0C60 -50 110 -140 80 -230C30 -200 -20 -100 -40 0Z" fill="#8a7f74" stroke="#4a4038" stroke-width="5"/><path d="M0 -20C44 -60 70 -130 66 -190C30 -160 -4 -90 -20 -20Z" fill="#d9a3a0"/><path d="M60 -150l24 -10l-8 26z" fill="#4a4038"/><!-- أذن ممزقة --></g>
+        <!-- جمجمة الرأس -->
+        <path d="M-130 -60C-130 -140 -60 -150 0 -150C70 -150 135 -130 130 -50C128 10 100 60 70 130L-70 130C-110 60 -130 10 -130 -60Z" fill="#8a7f74" stroke="#4a4038" stroke-width="6"/>
+        <path d="M-20 -150C-40 -190 -10 -215 20 -190C40 -175 30 -150 20 -145Z" fill="#3b332d"/><!-- خصلة -->
+        <path d="M-120 -40c20 10 30 40 14 60M90 -30c-14 20-6 50 14 62" stroke="#6a5f55" stroke-width="6" fill="none" opacity=".7"/>
+        <!-- العينان -->
+        <g id="eyeL" transform="translate(-58 -40)"><circle r="44" fill="#fff" stroke="#3a332d" stroke-width="5"/><g id="pupL"><circle r="16" fill="#111"/><circle cx="-5" cy="-6" r="5" fill="#fff"/></g>
+          <path id="bagL" d="M-40 36c20 26 60 26 80 0" stroke="#5e544b" stroke-width="7" fill="none"/><path id="browL" d="M-50 -58L40 -66" stroke="#2f2923" stroke-width="12" stroke-linecap="round"/><path id="lidL" d="M-44 -4A44 44 0 0 1 44 -4Z" fill="#8a7f74" stroke="#3a332d" stroke-width="4" transform="translate(0 -44)"/></g>
+        <g id="eyeR" transform="translate(62 -34)"><circle r="31" fill="#fff" stroke="#3a332d" stroke-width="5"/><g id="pupR"><circle r="12" fill="#111"/><circle cx="-4" cy="-5" r="4" fill="#fff"/></g>
+          <path d="M-30 26c14 20 44 20 60 0" stroke="#5e544b" stroke-width="6" fill="none"/><path id="browR" d="M-40 -46L36 -44" stroke="#2f2923" stroke-width="12" stroke-linecap="round"/></g>
+        <!-- التجويف -->
+        <ellipse id="cavity" cx="0" cy="104" rx="84" ry="8" fill="#2a0a10"/>
+        <!-- الأسنان العلوية غير المنتظمة -->
+        <g id="teethU" fill="#e7e2c4" stroke="#6d6340" stroke-width="2.5">
+          <path d="M-76 92l16 0l2 30l-18 -4z"/><path d="M-52 92l22 0l-3 40l-18 -2z"/><path d="M-22 92l14 0l-2 24l-12 2z"/><path d="M0 92l24 0l0 46l-20 4z"/><path d="M30 92l12 0l-4 22l-10 -2z"/><path d="M48 92l22 0l-6 34l-16 -6z"/>
+        </g>
+        <!-- الفك السفلي -->
+        <g id="jaw">
+          <path d="M-86 108C-80 150 -50 190 0 190C50 190 80 150 86 108Z" fill="#c9bba3" stroke="#4a4038" stroke-width="6"/>
+          <ellipse cx="0" cy="138" rx="46" ry="14" fill="#d97a8a" id="tongue"/>
+          <g fill="#e7e2c4" stroke="#6d6340" stroke-width="2.5"><path d="M-70 110l14 0l-3 -26l-12 4z"/><path d="M-36 110l18 0l-2 -18l-14 0z"/><path d="M2 110l14 0l0 -34l-14 2z"/><path d="M28 110l22 0l-4 -22l-16 2z"/><path d="M58 110l14 0l-2 -28l-12 6z"/></g>
+          <path d="M-40 160c10 10 70 10 80 0" stroke="#7a6e5c" stroke-width="4" fill="none"/>
+          <g id="drool" opacity="0"><path d="M-30 178c-4 14 -2 26 4 34c8 -8 6 -22 0 -34z" fill="#c9eef2" opacity=".85"/></g>
+        </g>
+        <!-- الخطم العلوي -->
+        <path d="M-96 8C-100 -20 -50 -30 0 -30C50 -30 100 -20 96 8C100 56 90 98 70 104C20 94 -20 94 -70 104C-90 98 -96 56 -96 8Z" fill="#d6c9b6" stroke="#4a4038" stroke-width="6"/>
+        <ellipse cx="-34" cy="42" rx="14" ry="20" fill="#3b332d"/><ellipse cx="34" cy="42" rx="14" ry="20" fill="#3b332d"/>
+        <path d="M-64 74c20 -8 40 -8 60 0M4 74c20 -8 40 -8 60 0" stroke="#7a6e5c" stroke-width="3" fill="none"/>
+        <circle cx="-62" cy="64" r="2.5" fill="#6a5f55"/><circle cx="-54" cy="70" r="2.5" fill="#6a5f55"/><circle cx="60" cy="62" r="2.5" fill="#6a5f55"/>
+      </g>
+    </g>
+  </svg></div>
+
+  <div id="bubble" aria-hidden="true"></div>
+  <canvas id="fx"></canvas>
+  <div id="layer"></div>
+  <div id="bsod" aria-hidden="true"><div><h1>:(</h1><p id="bsodMsg">واجهت الفصحى مشكلة وتحتاج إلى إعادة تشغيل الحمار.</p><p class="small">رمز التوقف: TONGUE_NOT_RESPONDING</p><p id="bsodPct" class="small">0% اكتمل</p></div></div>
+  <div id="flash"></div>
+  <div id="final" aria-live="polite"><div class="win big"><div class="tb"><span>النظام</span><b>✕</b></div><div class="bd"><div class="ic">⛔</div><div id="finalMsg"></div></div></div></div>
+
+  <div id="caption"></div>
+  <div id="start"><div class="card">
+    <h1>كارثة الحمار الفصيح</h1>
+    <p>مشهد كرتوني صوتي متحرك. حمار عجوز يحاول شرح عطل حاسوب Dell OptiPlex 7010 بالفصحى، فيفشل بثقة تامة.</p>
+    <p class="warn">تنبيه: يحتوي المشهد على وميض واهتزاز شاشة ونهيق مرتفع. يمكنك تفعيل «تقليل الوميض والاهتزاز» أسفل الصفحة.</p>
+    <button id="startBtn">▶ ابدأ الكارثة (يشغّل الصوت)</button>
+    <p class="small" id="loadState">جارٍ تجهيز الصوت…</p>
+  </div></div>
+
+  <div id="controls">
+    <button id="bPlay" title="تشغيل / إيقاف مؤقت">⏯</button>
+    <button id="bRestart" title="إعادة التشغيل">⟲</button>
+    <button id="bMute" title="كتم">🔊</button>
+    <input id="vol" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="مستوى الصوت">
+    <div id="prog"><i id="progBar"></i></div><span id="time">0:00</span>
+    <label class="chk"><input id="cCap" type="checkbox" checked> النص</label>
+    <label class="chk"><input id="cCalm" type="checkbox"> تقليل الوميض والاهتزاز</label>
+  </div>
+</div>
+<script src="js/cues.js"></script>
+<script src="js/audio_data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
